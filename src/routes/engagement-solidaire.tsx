@@ -19,51 +19,6 @@ import {
 } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/Layout";
 
-// Composant pour l'animation de comptage progressif
-const CountUp = ({ value }: { value: string }) => {
-  const hasPrefix = value.startsWith("+");
-  const numericValue = parseInt(value.replace(/\D/g, ""), 10) || 0;
-  const suffix = value.replace(/^[+]?[0-9\s]+/, "");
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          let start = 0;
-          const duration = 1500;
-          const stepTime = 20;
-          const steps = duration / stepTime;
-          const increment = numericValue / steps;
-
-          const timer = setInterval(() => {
-            start += increment;
-            if (start >= numericValue) {
-              setCount(numericValue);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(start));
-            }
-          }, stepTime);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [numericValue]);
-
-  return (
-    <span ref={ref}>
-      {hasPrefix ? "+" : ""}
-      {count.toLocaleString("fr-FR")}
-      {suffix}
-    </span>
-  );
-};
-
 export const Route = createFileRoute("/engagement-solidaire")({
   head: () => ({
     meta: [
@@ -86,33 +41,6 @@ export const Route = createFileRoute("/engagement-solidaire")({
   }),
   component: HumanitarianPage,
 });
-
-const STATS_SOLIDAIRES = [
-  {
-    key: "renovated",
-    number: "+18",
-    fallbackLabel: "Édifices & Écoles Rénovés",
-    icon: Building2,
-  },
-  {
-    key: "kits",
-    number: "+1 500",
-    fallbackLabel: "Enfants Équipés en Kits",
-    icon: School,
-  },
-  {
-    key: "treatments",
-    number: "35+",
-    fallbackLabel: "Traitements 3D Gratuits",
-    icon: Droplets,
-  },
-  {
-    key: "transparency",
-    number: "100%",
-    fallbackLabel: "Transparence & Logistique Prise en Charge",
-    icon: ShieldCheck,
-  },
-];
 
 const PILIERS = [
   {
@@ -152,9 +80,6 @@ const PROJETS_SOLIDAIRES = [
     fallbackTitle: "Réhabilitation globale du réfectoire et sanitaires de l'Orphelinat de Yaoundé",
     fallbackLocation: "Yaoundé · Centre",
     fallbackObjective: "Rénovation complète du toit, carrelage, plomberie et peinture d'un dortoir accueillant 45 enfants.",
-    progress: 75,
-    budgetTotal: "6 500 000 FCFA",
-    budgetCollected: "4 875 000 FCFA",
     fallbackSupport2hnour: "Couverture à 100% de la main-d'œuvre qualifiée et 50% des matériaux.",
     image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
   },
@@ -164,9 +89,6 @@ const PROJETS_SOLIDAIRES = [
     fallbackTitle: "Campagne 3D & Installation d'un forage d'eau potable dans l'École Publique de Mbankomo",
     fallbackLocation: "Mbankomo · Peri-urbain",
     fallbackObjective: "Désinfection intégrale contre les vecteurs et raccordement d'un forage d'eau saine pour 320 élèves.",
-    progress: 60,
-    budgetTotal: "4 200 000 FCFA",
-    budgetCollected: "2 520 000 FCFA",
     fallbackSupport2hnour: "Prise en charge intégrale des équipes de traitement 3D et études hydrogéologiques.",
     image: "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=80",
   },
@@ -176,9 +98,6 @@ const PROJETS_SOLIDAIRES = [
     fallbackTitle: "Distribution de 500 Kits Scolaires & Mobilier Ergonomique",
     fallbackLocation: "Zones Rurales · Sud",
     fallbackObjective: "Fourniture de bancs, tables, cartables et manuels pour 3 écoles primaires dépourvues d'équipements.",
-    progress: 90,
-    budgetTotal: "3 000 000 FCFA",
-    budgetCollected: "2 700 000 FCFA",
     fallbackSupport2hnour: "Financement direct des fournitures et logistique d'acheminement.",
     image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80",
   },
@@ -221,42 +140,6 @@ function HumanitarianPage() {
         subtitle={t("solidarity_page.hero_subtitle")}
         image="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1920&q=80"
       />
-
-      {/* 2. CHIFFRES ET IMPACT EN AVANT-PROPOS */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#e5b539] via-[#b87a14] to-[#e5b539] py-10 md:py-12 text-obsidian shadow-xl">
-        {/* Reflet ambré chaud équilibré au centre */}
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-1/3 bg-gradient-to-r from-transparent via-[#ffe89c]/40 to-transparent" />
-
-        <div className="relative mx-auto max-w-7xl px-6">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {STATS_SOLIDAIRES.map((stat, idx) => {
-              const Icon = stat.icon;
-              const label = t(`solidarity_page.stats.${stat.key}`, { defaultValue: stat.fallbackLabel });
-              return (
-                <div
-                  key={idx}
-                  className="group relative flex flex-col items-center justify-center rounded-2xl border border-gold/30 bg-obsidian p-6 text-center shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-[#ffe89c] hover:via-[#e5b539] hover:to-[#b87a14] hover:shadow-[0_15px_30px_rgba(0,0,0,0.4)]"
-                >
-                  {/* Icône contextuelle dans un badge sombre avec accents or */}
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-gold/10 text-gold transition-all duration-300 group-hover:border-transparent group-hover:bg-obsidian group-hover:text-gold group-hover:shadow-md">
-                    <Icon className="h-5 w-5 transition-all duration-300 group-hover:fill-gold group-hover:text-gold" />
-                  </div>
-
-                  {/* Chiffre animé */}
-                  <div className="font-display text-3xl font-bold text-gold transition-colors duration-300 group-hover:text-obsidian md:text-4xl">
-                    <CountUp value={stat.number} />
-                  </div>
-
-                  {/* Libellé en or clair / doré */}
-                  <div className="mt-2 text-xs font-semibold uppercase tracking-wider text-gold/90 transition-colors duration-300 group-hover:text-obsidian/90">
-                    {label}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* 3. LES 4 PILIERS DE L'ACTION HUMANITAIRE */}
       <section className="bg-background py-24">
@@ -376,23 +259,6 @@ function HumanitarianPage() {
                         <span className="text-slate-700">{support}</span>
                       </div>
 
-                      {/* JAUGE VISUELLE */}
-                      <div className="mt-6">
-                        <div className="flex justify-between text-xs font-semibold mb-1.5">
-                          <span className="text-slate-ink">{t("solidarity_page.projects_progress_label")}</span>
-                          <span className="text-gold">{projet.progress}% {t("solidarity_page.projects_funded_suffix")}</span>
-                        </div>
-                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-                          <div
-                            className="h-full bg-gold transition-all duration-1000"
-                            style={{ width: `${projet.progress}%` }}
-                          />
-                        </div>
-                        <div className="mt-2 flex justify-between text-[11px] text-muted-foreground">
-                          <span>{t("solidarity_page.projects_goal_label")} {projet.budgetTotal}</span>
-                          <span>{t("solidarity_page.projects_raised_label")} {projet.budgetCollected}</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
 

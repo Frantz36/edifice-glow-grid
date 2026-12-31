@@ -420,13 +420,6 @@
     "hero_title": "Bâtir un Avenir Plus Humain : Notre Engagement Solidarité",
     "hero_subtitle": "Au-delà des pierres et des infrastructures, 2HNOUR SARL met son expertise BTP et ses ressources au service des communautés vulnérables et du progrès social.",
 
-    "stats": {
-      "renovated": "Édifices & Écoles Rénovés",
-      "kits": "Enfants Équipés en Kits",
-      "treatments": "Traitements 3D Gratuits",
-      "transparency": "Transparence & Logistique Prise en Charge"
-    },
-
     "pillars_eyebrow": "Notre Responsabilité Sociétale",
     "pillars_title": "Les 4 Piliers de l'Action Humanitaire 2HNOUR",
     "pillars_subtitle": "Une démarche structurée pour transformer le savoir-faire technique de notre entreprise en levier de dignité et d'épanouissement pour les populations.",
@@ -445,15 +438,11 @@
       "p4_badge": "Aide d'Urgence"
     },
 
-    "projects_eyebrow": "Actions sur le Terrain",
-    "projects_headline": "Projets Solidaires en Cours d'Accompagnement",
-    "projects_subtitle": "Participez à nos côtés pour amplifier l'impact. 2HNOUR finance le pilotage, les équipes techniques et la logistique.",
+    "projects_eyebrow": "Nos Intentions",
+    "projects_headline": "Projets Solidaires Envisagés",
+    "projects_subtitle": "Ces projets sont à l'étude. Rejoignez-nous pour les concrétiser : 2HNOUR prévoit d'en assurer le pilotage, les équipes techniques et la logistique.",
     "projects_all_label": "Tous les projets solidaires",
-    "projects_commitment_label": "Engagement 2HNOUR :",
-    "projects_progress_label": "Avancement du projet",
-    "projects_funded_suffix": "financé",
-    "projects_goal_label": "Objectif :",
-    "projects_raised_label": "Mobilisé :",
+    "projects_commitment_label": "Contribution 2HNOUR envisagée :",
     "projects_support_button": "Soutenir ce projet",
 
     "projects": {

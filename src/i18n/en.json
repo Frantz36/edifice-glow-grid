@@ -420,13 +420,6 @@
     "hero_title": "Building a More Human Future: Our Solidarity Commitment",
     "hero_subtitle": "Beyond stones and infrastructure, 2HNOUR SARL puts its BTP expertise and resources at the service of vulnerable communities and social progress.",
 
-    "stats": {
-      "renovated": "Renovated Buildings & Schools",
-      "kits": "Children Equipped with Kits",
-      "treatments": "Free 3D Disinfection Treatments",
-      "transparency": "Transparency & Fully Funded Logistics"
-    },
-
     "pillars_eyebrow": "Our Corporate Social Responsibility",
     "pillars_title": "The 4 Pillars of 2HNOUR Humanitarian Action",
     "pillars_subtitle": "A structured approach to turn our technical expertise into a lever of dignity and fulfillment for local populations.",
@@ -445,15 +438,11 @@
       "p4_badge": "Emergency Relief"
     },
 
-    "projects_eyebrow": "Field Actions",
-    "projects_headline": "Ongoing Solidarity Projects",
-    "projects_subtitle": "Join us to amplify the impact. 2HNOUR funds supervision, technical teams and logistics.",
+    "projects_eyebrow": "What We Have in Mind",
+    "projects_headline": "Planned Solidarity Projects",
+    "projects_subtitle": "These projects are under consideration. Join us to make them happen: 2HNOUR plans to provide supervision, technical teams and logistics.",
     "projects_all_label": "All solidarity projects",
-    "projects_commitment_label": "2HNOUR Commitment:",
-    "projects_progress_label": "Project progress",
-    "projects_funded_suffix": "funded",
-    "projects_goal_label": "Target:",
-    "projects_raised_label": "Mobilized:",
+    "projects_commitment_label": "Proposed 2HNOUR contribution:",
     "projects_support_button": "Support this project",
 
     "projects": {
