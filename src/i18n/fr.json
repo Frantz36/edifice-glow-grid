@@ -354,6 +354,7 @@
   },
 
   "contact_page": {
+    "mailto_hint": "Votre messagerie s'ouvre avec un e-mail prérempli : il reste à l'envoyer. Rien ne s'ouvre ? Écrivez à {{email}}.",
     "meta_title": "Contact — 2HNOUR SARL",
     "meta_desc": "Contactez 2HNOUR SARL à Yaoundé. Demandez votre devis.",
     "hero_eyebrow": "Contact",
@@ -441,7 +442,6 @@
     "projects_eyebrow": "Nos Intentions",
     "projects_headline": "Projets Solidaires Envisagés",
     "projects_subtitle": "Ces projets sont à l'étude. Rejoignez-nous pour les concrétiser : 2HNOUR prévoit d'en assurer le pilotage, les équipes techniques et la logistique.",
-    "projects_all_label": "Tous les projets solidaires",
     "projects_commitment_label": "Contribution 2HNOUR envisagée :",
     "projects_support_button": "Soutenir ce projet",
 
@@ -465,48 +465,12 @@
 
     "act_eyebrow": "Agir Ensemble",
     "act_title": "Comment Contribuer ou Demander de l'Aide ?",
-    "act_subtitle": "Sélectionnez le mode d'action qui correspond à vos possibilités ou à vos besoins.",
+    "act_subtitle": "Pour soutenir un projet, proposer un don ou demander un accompagnement, écrivez-nous ou appelez-nous."
 
-    "tab_don": "Don Financier",
-    "tab_materiel": "Don en Matériaux",
-    "tab_demande": "Demander un Accompagnement",
 
-    "form_don_title": "Soutien Financier Direct au Fonds Solidaire 2HNOUR",
-    "form_don_subtitle": "Vos contributions permettent d'acheter les matériaux complémentaires (ciment, tôle, sanitaires, fournitures) nécessaires aux chantiers communautaires.",
-    "mobile_money_title": "Mobile Money (Cameroun)",
-    "mobile_money_account": "Compte Fonds Solidaire 2HNOUR",
-    "bank_transfer_title": "Virement Bancaire Dédié",
-    "bank_name": "CCA Bank / BICEC Yaoundé",
-    "bank_account_title_label": "Intitulé :",
-    "bank_account_title": "2HNOUR SARL - Compte Humanitaire & RSE",
 
-    "field_target_project": "Projet Cible",
-    "field_fullname_company": "Nom complet / Entreprise",
-    "placeholder_fullname_company": "Ex: Fondateur ACME",
-    "field_email_phone": "Email ou Téléphone",
-    "submit_don": "Confirmer l'intention de don",
 
-    "form_mat_title": "Don en Nature & Matériaux de Construction / Équipements",
-    "form_mat_subtitle": "Vous êtes un fournisseur BTP, une entreprise ou un particulier ? Offrez du ciment, de la peinture, du matériel électrique, du carrelage ou des kits scolaires.",
-    "field_donor_name": "Nom / Structure Donatrice",
-    "placeholder_donor_name": "Ex: Quincaillerie Centrale",
-    "field_donor_phone": "Téléphone / WhatsApp",
-    "field_mat_desc": "Description du matériel offert & quantité",
-    "placeholder_mat_desc": "Ex: 50 sacs de ciment 42.5, 10 pots de peinture blanche 15L...",
-    "submit_mat": "Proposer un don de matériel",
 
-    "form_help_title": "Soumettre un Dossier d'Aide ou un Projet Communautaire",
-    "form_help_subtitle": "Vous gérez un orphelinat, une école publique dégradée ou une association locale au Cameroun ? Déposez votre demande de réhabilitation ou de campagne d'hygiène.",
-    "field_org_name": "Nom de la Structure / Association / École",
-    "placeholder_org_name": "Ex: École Publique de...",
-    "field_org_location": "Localisation (Ville / Région)",
-    "placeholder_org_location": "Ex: Mbalmayo, Région du Centre",
-    "field_org_contact_name": "Nom du responsable",
-    "placeholder_org_contact_name": "Ex: M. le Directeur / Mme la Présidente",
-    "field_org_contact_phone": "Téléphone de contact",
-    "field_org_needs": "Exposé du besoin & travaux nécessaires",
-    "placeholder_org_needs": "Décrivez l'état actuel de l'édifice, le nombre de bénéficiaires et les priorités de réhabilitation...",
-    "submit_help": "Soumettre le dossier d'accompagnement"
   },
 
   "data": {

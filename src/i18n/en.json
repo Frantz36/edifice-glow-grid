@@ -354,6 +354,7 @@
   },
 
   "contact_page": {
+    "mailto_hint": "Your email app opens with a pre-filled message: you still need to send it. Nothing opens? Write to {{email}}.",
     "meta_title": "Contact — 2HNOUR SARL",
     "meta_desc": "Contact 2HNOUR SARL in Yaoundé. Request your quote.",
     "hero_eyebrow": "Contact",
@@ -441,7 +442,6 @@
     "projects_eyebrow": "What We Have in Mind",
     "projects_headline": "Planned Solidarity Projects",
     "projects_subtitle": "These projects are under consideration. Join us to make them happen: 2HNOUR plans to provide supervision, technical teams and logistics.",
-    "projects_all_label": "All solidarity projects",
     "projects_commitment_label": "Proposed 2HNOUR contribution:",
     "projects_support_button": "Support this project",
 
@@ -465,48 +465,12 @@
 
     "act_eyebrow": "Take Action Together",
     "act_title": "How to Contribute or Request Assistance?",
-    "act_subtitle": "Select the mode of action that matches your resources or organizational needs.",
+    "act_subtitle": "To support a project, offer a donation or request assistance, email or call us."
 
-    "tab_don": "Financial Donation",
-    "tab_materiel": "Material Donation",
-    "tab_demande": "Request Assistance",
 
-    "form_don_title": "Direct Financial Support to 2HNOUR Solidarity Fund",
-    "form_don_subtitle": "Your contributions help purchase supplementary building materials (cement, roofing, plumbing, school supplies) required for community projects.",
-    "mobile_money_title": "Mobile Money (Cameroon)",
-    "mobile_money_account": "2HNOUR Solidarity Fund Account",
-    "bank_transfer_title": "Dedicated Bank Wire Transfer",
-    "bank_name": "CCA Bank / BICEC Yaoundé",
-    "bank_account_title_label": "Account Title:",
-    "bank_account_title": "2HNOUR SARL - Humanitarian & CSR Account",
 
-    "field_target_project": "Target Project",
-    "field_fullname_company": "Full Name / Organization",
-    "placeholder_fullname_company": "E.g. ACME Foundation",
-    "field_email_phone": "Email or Phone Number",
-    "submit_don": "Confirm Donation Pledge",
 
-    "form_mat_title": "In-Kind Donation & Building Materials / Equipment",
-    "form_mat_subtitle": "Are you a BTP supplier, company or individual? Donate cement, paint, electrical equipment, tiles or school kits.",
-    "field_donor_name": "Donor Name / Organization",
-    "placeholder_donor_name": "E.g. Central Hardware Supplies",
-    "field_donor_phone": "Phone / WhatsApp",
-    "field_mat_desc": "Description of donated materials & quantity",
-    "placeholder_mat_desc": "E.g. 50 bags of 42.5 cement, 10 buckets of 15L white paint...",
-    "submit_mat": "Submit Material Donation",
 
-    "form_help_title": "Submit an Assistance Request or Community Project",
-    "form_help_subtitle": "Do you operate an orphanage, a dilapidated public school or a local charity in Cameroon? Submit your application for renovation or sanitation support.",
-    "field_org_name": "Name of Facility / Association / School",
-    "placeholder_org_name": "E.g. Public School of...",
-    "field_org_location": "Location (City / Region)",
-    "placeholder_org_location": "E.g. Mbalmayo, Centre Region",
-    "field_org_contact_name": "Contact Person Name",
-    "placeholder_org_contact_name": "E.g. Headmaster / President",
-    "field_org_contact_phone": "Contact Phone Number",
-    "field_org_needs": "Description of needs & required work",
-    "placeholder_org_needs": "Describe the current state of the facility, number of beneficiaries and rehabilitation priorities...",
-    "submit_help": "Submit Assistance Application"
   },
 
   "data": {

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { MapPin, Mail, Phone, Clock } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/Layout";
 import { SERVICES, COMPANY_INFO } from "@/components/site/data";
+import { sendByEmail } from "@/lib/mailto";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -35,7 +36,7 @@ function ContactPage() {
       <section className="bg-background py-24" id="contact-form">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1.2fr_1fr]">
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={(e) => sendByEmail(e, COMPANY_INFO.email, t("contact_page.form_headline"))}
             className="rounded-3xl border border-border bg-white p-8 md:p-10"
           >
             <h2 className="font-display text-2xl font-bold md:text-3xl">{t("contact_page.form_headline")}
@@ -44,14 +45,14 @@ function ContactPage() {
             </p>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              <Field label={t("contact_page.field_name")} name="name" />
+              <Field label={t("contact_page.field_name")} name="name" required />
               <Field label={t("contact_page.field_email")} name="email" type="email" />
               <Field label={t("contact_page.field_phone")} name="phone" />
               <div>
                 <label className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-slate-ink">{t("contact_page.field_service")}
                 </label>
                 <select className="h-11 w-full rounded-lg border border-border bg-white px-3 text-sm focus:border-gold focus:outline-none">
-                  <option>{t("contact_page.field_service_placeholder")}</option>
+                  <option value="">{t("contact_page.field_service_placeholder")}</option>
                   {SERVICES.map((s) => (
                     <option key={s.slug}>{t(`data.services.${s.slug}.title`, { defaultValue: s.title })}</option>
                   ))}
@@ -65,6 +66,7 @@ function ContactPage() {
               </label>
               <textarea
                 rows={5}
+                required
                 className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm focus:border-gold focus:outline-none"
                 placeholder={t("contact_page.field_description_placeholder")}
               />
@@ -75,6 +77,9 @@ function ContactPage() {
               className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-obsidian shadow-[0_20px_40px_-12px_oklch(0.86_0.16_95/0.6)] transition-all hover:-translate-y-0.5 sm:w-auto"
             >{t("contact_page.submit")}
             </button>
+            <p className="mt-3 text-xs text-muted-foreground">
+              {t("contact_page.mailto_hint", { email: COMPANY_INFO.email })}
+            </p>
           </form>
 
           <div className="space-y-6">
@@ -254,7 +259,9 @@ function ContactPage() {
               </p>
             </div>
 
-            <form onSubmit={(e) => e.preventDefault()} className="mt-8 grid gap-5 sm:grid-cols-2">
+            <form
+              onSubmit={(e) => sendByEmail(e, COMPANY_INFO.email, t("contact_page.partner_form_headline"))}
+              className="mt-8 grid gap-5 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-slate-ink">
                   {t("contact_page.partner_field_company", { defaultValue: "Nom de la structure / Entreprise" })}
@@ -273,6 +280,7 @@ function ContactPage() {
                   type="text"
                   className="h-11 w-full rounded-lg border border-border bg-slate-50/60 px-3 text-sm text-slate-ink placeholder:text-muted-foreground focus:border-gold focus:bg-white focus:outline-none transition-colors"
                   placeholder="Ex: Jean Dupont"
+                  required
                 />
               </div>
               <div>
@@ -313,6 +321,7 @@ function ContactPage() {
                 </label>
                 <textarea
                   rows={4}
+                  required
                   className="w-full rounded-lg border border-border bg-slate-50/60 px-3 py-2 text-sm text-slate-ink placeholder:text-muted-foreground focus:border-gold focus:bg-white focus:outline-none transition-colors"
                   placeholder={t("contact_page.partner_field_proposal_placeholder", { defaultValue: "Présentez brièvement vos compétences, vos objectifs et l'opportunité de partenariat..." })}
                 />
@@ -324,6 +333,9 @@ function ContactPage() {
                 >
                   {t("contact_page.partner_submit")}
                 </button>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {t("contact_page.mailto_hint", { email: COMPANY_INFO.email })}
+                </p>
               </div>
             </form>
           </div>
@@ -337,10 +349,12 @@ function Field({
   label,
   name,
   type = "text",
+  required = false,
 }: {
   label: string;
   name: string;
   type?: string;
+  required?: boolean;
 }) {
   return (
     <div>
@@ -350,6 +364,7 @@ function Field({
       <input
         type={type}
         name={name}
+        required={required}
         className="h-11 w-full rounded-lg border border-border bg-white px-3 text-sm focus:border-gold focus:outline-none"
       />
     </div>
