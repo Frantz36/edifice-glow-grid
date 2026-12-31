@@ -122,7 +122,7 @@ function About() {
             <div className="relative overflow-hidden rounded-3xl border border-border">
               <img
                 src={CEO_IMAGE}
-                alt="Mme Virginie Hanna FADIMATOU, Directrice Générale"
+                alt={`Mme Virginie Hanna FADIMATOU, ${t("ceo.jobTitle")}`}
                 className="aspect-[4/5] w-full object-cover"
               />
               <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-obsidian/85 backdrop-blur-md p-4 border border-gold/30 shadow-xl">

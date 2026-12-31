@@ -70,14 +70,17 @@ const CountUp = ({ value }: { value: string }) => {
 function Index() {
   const { t } = useTranslation();
 
+  // Founded in 2010 (see "hero.since")
+  const years = `${new Date().getFullYear() - 2010}+`;
+
   const stats = [
-    { number: "16+", label: t("references_section.stats.experience"), icon: Award },
+    { number: years, label: t("references_section.stats.experience"), icon: Award },
     { number: "120+", label: t("references_section.stats.projects"), icon: Briefcase },
     { number: "80+", label: t("references_section.stats.staff"), icon: Users },
   ];
 
   const heroStats: [string, string][] = [
-    ["15+", t("hero.stats.experience")],
+    [years, t("hero.stats.experience")],
     ["120+", t("hero.stats.projects")],
     ["80+", t("hero.stats.staff")],
     ["100%", t("hero.stats.quality")],
@@ -190,7 +193,7 @@ function Index() {
             <div className="relative overflow-hidden rounded-3xl border border-border">
               <img
                 src={CEO_IMAGE}
-                alt="Mme Virginie Hanna FADIMATOU, Directrice Générale"
+                alt={`Mme Virginie Hanna FADIMATOU, ${t("ceo.jobTitle")}`}
                 className="aspect-[4/5] w-full object-cover"
               />
               <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-obsidian/85 backdrop-blur-md p-4 border border-gold/30 shadow-xl">

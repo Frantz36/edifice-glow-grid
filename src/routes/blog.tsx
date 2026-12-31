@@ -32,9 +32,9 @@ function BlogPage() {
       <section className="bg-background py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[...POSTS, ...POSTS].map((p, i) => (
+            {POSTS.map((p) => (
               <article
-                key={`${p.slug}-${i}`}
+                key={p.slug}
                 className="group overflow-hidden rounded-2xl border border-border bg-white"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
