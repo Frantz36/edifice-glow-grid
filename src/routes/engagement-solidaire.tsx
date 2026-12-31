@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -7,17 +7,12 @@ import {
   Droplets,
   PackageCheck,
   Building2,
-  Users,
-  CheckCircle2,
-  ArrowRight,
-  HandHeart,
   ShieldCheck,
-  Award,
-  Sparkles,
-  Gift,
-  HelpCircle,
+  Mail,
+  Phone,
 } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/Layout";
+import { COMPANY_INFO } from "@/components/site/data";
 
 export const Route = createFileRoute("/engagement-solidaire")({
   head: () => ({
@@ -105,9 +100,6 @@ const PROJETS_SOLIDAIRES = [
 
 function HumanitarianPage() {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<"don" | "materiel" | "demande">("don");
-  const [selectedProject, setSelectedProject] = useState<string>("");
-
   const terrainRef = useRef<HTMLElement>(null);
   const [terrainParallax, setTerrainParallax] = useState(0);
 
@@ -127,9 +119,6 @@ function HumanitarianPage() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const defaultAllProjects = t("solidarity_page.projects_all_label", { defaultValue: "Tous les projets solidaires" });
-  const displayTargetProject = selectedProject || defaultAllProjects;
 
   return (
     <SiteLayout>
@@ -265,7 +254,6 @@ function HumanitarianPage() {
                   <div className="p-6 pt-0">
                     <a
                       href="#agir"
-                      onClick={() => setSelectedProject(title)}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-obsidian px-5 py-3 text-xs font-semibold text-gold transition-all hover:bg-gold hover:text-obsidian"
                     >
                       {t("solidarity_page.projects_support_button")} <Heart className="h-3.5 w-3.5" />
@@ -310,244 +298,24 @@ function HumanitarianPage() {
             </p>
           </div>
 
-          {/* ONGLETS DES MODALITÉS */}
-          <div className="mt-10 flex justify-center">
-            <div className="inline-flex rounded-full border border-border bg-slate-100 p-1.5">
-              <button
-                onClick={() => setActiveTab("don")}
-                className={`flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold transition-all ${
-                  activeTab === "don"
-                    ? "bg-gold text-obsidian shadow-sm"
-                    : "text-slate-600 hover:text-obsidian"
-                }`}
-              >
-                <Heart className="h-4 w-4" /> {t("solidarity_page.tab_don")}
-              </button>
-              <button
-                onClick={() => setActiveTab("materiel")}
-                className={`flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold transition-all ${
-                  activeTab === "materiel"
-                    ? "bg-gold text-obsidian shadow-sm"
-                    : "text-slate-600 hover:text-obsidian"
-                }`}
-              >
-                <Gift className="h-4 w-4" /> {t("solidarity_page.tab_materiel")}
-              </button>
-              <button
-                onClick={() => setActiveTab("demande")}
-                className={`flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold transition-all ${
-                  activeTab === "demande"
-                    ? "bg-gold text-obsidian shadow-sm"
-                    : "text-slate-600 hover:text-obsidian"
-                }`}
-              >
-                <HelpCircle className="h-4 w-4" /> {t("solidarity_page.tab_demande")}
-              </button>
+          <div className="mt-10 flex flex-col items-center gap-4 rounded-3xl border border-border bg-white p-8 text-center shadow-sm md:p-12">
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold text-obsidian shadow-md transition-all hover:-translate-y-0.5"
+            >
+              <Mail className="h-4 w-4" /> {COMPANY_INFO.email}
+            </a>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-700">
+              {COMPANY_INFO.phones.map((phone) => (
+                <a
+                  key={phone.raw}
+                  href={`tel:${phone.raw}`}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+                >
+                  <Phone className="h-4 w-4" /> {phone.display}
+                </a>
+              ))}
             </div>
-          </div>
-
-          {/* CONTENU SELON ONGLET */}
-          <div className="mt-10 rounded-3xl border border-border bg-white p-8 md:p-12 shadow-sm">
-            {activeTab === "don" && (
-              <div>
-                <h3 className="font-display text-2xl font-bold text-slate-ink">
-                  {t("solidarity_page.form_don_title")}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {t("solidarity_page.form_don_subtitle")}
-                </p>
-
-                <div className="mt-8 grid gap-6 md:grid-cols-2">
-                  <div className="rounded-2xl border border-gold/30 bg-gold/5 p-6">
-                    <h4 className="font-semibold text-obsidian flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-gold" /> {t("solidarity_page.mobile_money_title")}
-                    </h4>
-                    <p className="mt-3 text-xs text-slate-600">
-                      <strong>MTN Mobile Money :</strong> +237 6XX XX XX XX ({t("solidarity_page.mobile_money_account")})
-                      <br />
-                      <strong>Orange Money :</strong> +237 6XX XX XX XX
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-border bg-slate-50 p-6">
-                    <h4 className="font-semibold text-obsidian flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-slate-700" /> {t("solidarity_page.bank_transfer_title")}
-                    </h4>
-                    <p className="mt-3 text-xs text-slate-600">
-                      <strong>Banque :</strong> {t("solidarity_page.bank_name")}
-                      <br />
-                      <strong>{t("solidarity_page.bank_account_title_label")}</strong> {t("solidarity_page.bank_account_title")}
-                    </p>
-                  </div>
-                </div>
-
-                <form onSubmit={(e) => e.preventDefault()} className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_target_project")}
-                    </label>
-                    <input
-                      type="text"
-                      readOnly
-                      value={displayTargetProject}
-                      className="h-11 w-full rounded-lg border border-border bg-slate-50 px-3 text-sm font-medium text-slate-700"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_fullname_company")}
-                    </label>
-                    <input
-                      type="text"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder={t("solidarity_page.placeholder_fullname_company")}
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_email_phone")}
-                    </label>
-                    <input
-                      type="text"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder="+237 6XX XX XX XX"
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <button
-                      type="submit"
-                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold text-obsidian shadow-md transition-all hover:-translate-y-0.5 sm:w-auto"
-                    >
-                      {t("solidarity_page.submit_don")} <HandHeart className="h-4 w-4" />
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
-
-            {activeTab === "materiel" && (
-              <div>
-                <h3 className="font-display text-2xl font-bold text-slate-ink">
-                  {t("solidarity_page.form_mat_title")}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {t("solidarity_page.form_mat_subtitle")}
-                </p>
-
-                <form onSubmit={(e) => e.preventDefault()} className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_donor_name")}
-                    </label>
-                    <input
-                      type="text"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder={t("solidarity_page.placeholder_donor_name")}
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_donor_phone")}
-                    </label>
-                    <input
-                      type="tel"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder="+237 6XX XX XX XX"
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_mat_desc")}
-                    </label>
-                    <textarea
-                      rows={3}
-                      className="w-full rounded-lg border border-border px-3 py-2 text-sm focus:border-gold focus:outline-none"
-                      placeholder={t("solidarity_page.placeholder_mat_desc")}
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <button
-                      type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold text-obsidian shadow-md transition-all hover:-translate-y-0.5 sm:w-auto"
-                    >
-                      {t("solidarity_page.submit_mat")} <Gift className="h-4 w-4" />
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
-
-            {activeTab === "demande" && (
-              <div>
-                <h3 className="font-display text-2xl font-bold text-slate-ink">
-                  {t("solidarity_page.form_help_title")}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {t("solidarity_page.form_help_subtitle")}
-                </p>
-
-                <form onSubmit={(e) => e.preventDefault()} className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_org_name")}
-                    </label>
-                    <input
-                      type="text"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder={t("solidarity_page.placeholder_org_name")}
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_org_location")}
-                    </label>
-                    <input
-                      type="text"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder={t("solidarity_page.placeholder_org_location")}
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_org_contact_name")}
-                    </label>
-                    <input
-                      type="text"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder={t("solidarity_page.placeholder_org_contact_name")}
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_org_contact_phone")}
-                    </label>
-                    <input
-                      type="tel"
-                      className="h-11 w-full rounded-lg border border-border px-3 text-sm focus:border-gold focus:outline-none"
-                      placeholder="+237 6XX XX XX XX"
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                      {t("solidarity_page.field_org_needs")}
-                    </label>
-                    <textarea
-                      rows={4}
-                      className="w-full rounded-lg border border-border px-3 py-2 text-sm focus:border-gold focus:outline-none"
-                      placeholder={t("solidarity_page.placeholder_org_needs")}
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <button
-                      type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold text-obsidian shadow-md transition-all hover:-translate-y-0.5 sm:w-auto"
-                    >
-                      {t("solidarity_page.submit_help")} <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
           </div>
         </div>
       </section>
