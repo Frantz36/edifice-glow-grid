@@ -120,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <I18nextProvider i18n={i18n}>
-      <html lang={i18n.language ?? "fr"}>
+      <html lang="fr">
         <head>
           <HeadContent />
         </head>

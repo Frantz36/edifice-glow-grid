@@ -1,9 +1,15 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { applyUserLanguage } from "@/i18n";
 import { TopBar } from "./TopBar";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  // Ici et non dans la racine : la page doit être hydratée avant de changer de langue
+  useEffect(() => {
+    applyUserLanguage();
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <TopBar />

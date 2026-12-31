@@ -118,7 +118,7 @@ export const POSTS = [
   },
 ];
 
-export const CEO_IMAGE = "/pics/dg-2hnour.jpg";
+export const CEO_IMAGE = "/pics/CEO-2HNour.jpg";
 
 export const HERO_IMAGE = "/pics/office-2hnour.jpeg";
 export const LOGO_IMAGE = "/pics/logo 2HNOUR.png";
